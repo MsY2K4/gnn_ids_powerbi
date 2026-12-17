@@ -1,5 +1,9 @@
 # GNN Intrusion Detection Benchmark — Power BI Dashboard
 
+> Companion dashboard for my thesis research:
+> [gnn-iot-intrusion-benchmark](https://github.com/MsY2K4/gnn-iot-intrusion-benchmark)
+> — the training notebooks and benchmark behind these results.
+
 A 5-page Power BI report analysing my Master's thesis benchmark: four Graph Neural
 Network models for network intrusion detection, compared across two datasets and
 three class-imbalance strategies. All scores are means of **5 seeds**.
