@@ -1,0 +1,56 @@
+table Query1
+	lineageTag: 04a723bb-07f3-4ecf-8880-bf0a74d4cb33
+
+	measure 'Best Macro F1' = MAX('model_results'[Macro_F1_Mean])
+		formatString: 0.000
+		lineageTag: 129fea99-0346-4962-a69d-fe6621097183
+
+	measure 'Average Macro F1' = AVERAGE('model_results'[Macro_F1_Mean])
+		formatString: 0.000
+		lineageTag: 1ef57aa0-142d-459d-9b77-c477fb5bbc6e
+
+	measure 'Models tested' = DISTINCTCOUNT('model_results'[Model])
+		formatString: 0
+		lineageTag: a3e2099c-f9ec-4fbf-9c21-9145c6b464e4
+
+	column Table
+		dataType: string
+		lineageTag: 3316e2e9-31e1-4374-ad8d-fb2cde13beed
+		summarizeBy: none
+		sourceColumn: Table
+
+	column Total_Rows
+		dataType: string
+		lineageTag: 5fb3a813-8b39-4c41-b90b-bf3bb32c2860
+		summarizeBy: none
+		sourceColumn: Total_Rows
+
+	column Blank_Rows
+		dataType: string
+		lineageTag: a7a86afb-2bd7-4bd0-a499-b2d60e7090fd
+		summarizeBy: none
+		sourceColumn: Blank_Rows
+
+	partition Query1 = m
+		mode: import
+		source =
+				let
+				    CountBlank = (t as table) as number =>
+				        Table.RowCount(
+				            Table.SelectRows(t, each
+				                List.IsEmpty(
+				                    List.RemoveMatchingItems(Record.FieldValues(_), {"", null})
+				                )
+				            )
+				        ),
+				    Report = #table(
+				        {"Table", "Total_Rows", "Blank_Rows"},
+				        {
+				            {"model_results", Table.RowCount(model_results), CountBlank(model_results)},
+				            {"model_results_per_seed", Table.RowCount(model_results_per_seed), CountBlank(model_results_per_seed)},
+				            {"class_metrics", Table.RowCount(class_metrics), CountBlank(class_metrics)}
+				        }
+				    )
+				in
+				    Report
+

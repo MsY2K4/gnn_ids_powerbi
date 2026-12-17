@@ -1,0 +1,75 @@
+table model_results_per_seed
+	lineageTag: 3e81289a-2d2e-492e-bd9d-bda38d8461cd
+
+	column Dataset
+		dataType: string
+		lineageTag: daaa6966-9937-4e42-bf94-35404f002c86
+		summarizeBy: none
+		sourceColumn: Dataset
+
+	column Strategy
+		dataType: string
+		lineageTag: b1ccf4ca-453a-4e0f-9a44-85aab5e9375d
+		summarizeBy: none
+		sourceColumn: Strategy
+
+	column Model
+		dataType: string
+		lineageTag: a4ec992d-f9ce-4b1a-ac7b-0215abc4177b
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Seed
+		dataType: int64
+		lineageTag: d0dae464-bc40-4b73-8edf-61a9b2ced1f2
+		summarizeBy: none
+		sourceColumn: Seed
+
+	column Epochs_Ran
+		dataType: int64
+		lineageTag: b867f9ef-1b1d-41df-be95-0592cb67f4ea
+		summarizeBy: none
+		sourceColumn: Epochs_Ran
+
+	column Source_File
+		dataType: string
+		lineageTag: 8b60e1bf-53f6-4b24-b0de-5eb37b80a657
+		summarizeBy: none
+		sourceColumn: Source_File
+
+	column Accuracy
+		dataType: double
+		lineageTag: f9734b08-3a3e-4524-8938-ab657b7b8e42
+		summarizeBy: none
+		sourceColumn: Accuracy
+
+	column Macro_Precision
+		dataType: double
+		lineageTag: 1725d715-f38a-4999-958f-8465a73f737e
+		summarizeBy: none
+		sourceColumn: Macro_Precision
+
+	column Macro_Recall
+		dataType: double
+		lineageTag: 5c64ce00-81ed-4b04-bc79-e2fac5cfee93
+		summarizeBy: none
+		sourceColumn: Macro_Recall
+
+	column Macro_F1
+		dataType: double
+		lineageTag: 004ed860-3457-482a-8875-10002f464626
+		summarizeBy: none
+		sourceColumn: Macro_F1
+
+	partition model_results_per_seed = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\HP\Desktop\gnn_powerbi_data_files\model_results_per_seed.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Use First Row as Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Change Type" = Table.TransformColumnTypes(#"Use First Row as Headers",{{"Dataset", type text}, {"Strategy", type text}, {"Model", type text}, {"Seed", Int64.Type}, {"Epochs_Ran", Int64.Type}, {"Source_File", type text}, {"Accuracy", type number}, {"Macro_Precision", type number}, {"Macro_Recall", type number}, {"Macro_F1", type number}}, "en-US")
+				in
+				    #"Change Type"
+
+	annotation PBI_ResultType = Table
+

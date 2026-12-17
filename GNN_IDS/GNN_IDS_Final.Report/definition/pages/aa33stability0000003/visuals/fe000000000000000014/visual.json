@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fe000000000000000014",
+  "position": {
+    "x": 40,
+    "y": 690,
+    "z": 20000,
+    "width": 1840,
+    "height": 380,
+    "tabOrder": 20000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key findings",
+                    "textStyle": {
+                      "fontSize": "24pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Imbalance handling matters a lot on Bot-IoT and much less on ToN-IoT.",
+                    "textStyle": {
+                      "fontSize": "18pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. GCN has the lowest average macro-F1 on both datasets; GGNN and GraphSAGE have the highest.",
+                    "textStyle": {
+                      "fontSize": "18pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. Accuracy can hide failure: unweighted GGNN on Bot-IoT has 0.998 accuracy but 0.596 macro-F1.",
+                    "textStyle": {
+                      "fontSize": "18pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4. Seed variation is larger on Bot-IoT (up to 0.086) than on ToN-IoT (up to 0.021).",
+                    "textStyle": {
+                      "fontSize": "18pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "5. Recommendation: in extreme imbalance (Bot-IoT, 23,512:1; Theft has 59 training samples) use weighted loss. Oversampling (GraphSMOTE) is recommended when the minority class has enough real samples to interpolate meaningful representations, as on ToN-IoT (about 19:1), where it beat weighted loss for all four models.",
+                    "textStyle": {
+                      "fontSize": "18pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "6. Why GGNN and GraphSAGE lead: how a model aggregates neighbours during message passing matters. Both better preserve the node's own representation (GraphSAGE concatenates self with the neighbour aggregate; GGNN's gated update retains the previous state), which helps classification when neighbour signals are dominated by majority classes.",
+                    "textStyle": {
+                      "fontSize": "18pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Limits: 5 seeds and no significance test, so read very small differences as ties.",
+                    "textStyle": {
+                      "fontSize": "18pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

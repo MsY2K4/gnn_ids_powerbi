@@ -1,0 +1,113 @@
+table model_results
+	lineageTag: 02ae5e18-d852-4fff-b282-685662dd79c5
+
+	measure 'Average F1 (weighted_loss only)' =
+			CALCULATE(
+			    AVERAGE('model_results'[Macro_F1_Mean]),
+			    'model_results'[Strategy] = "weighted_loss"
+			)
+		formatString: 0.000
+		lineageTag: d15816e8-c3c7-4076-9fdc-494fe2ae26a8
+
+	measure 'Worst class F1' = MIN('class_metrics'[F1])
+		formatString: 0.000
+		lineageTag: c9121851-9ce9-4d52-ba2e-8941ac4547d9
+
+	measure 'F1 gain vs unweighted' = AVERAGE(model_results[Macro_F1_Mean]) - CALCULATE(AVERAGE(model_results[Macro_F1_Mean]), REMOVEFILTERS(model_results[Strategy]), model_results[Strategy] = "unweighted_loss")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 88d52f7e-294f-460a-9e6f-1af93ebbc89e
+
+	measure 'Weighted minus GraphSMOTE' = CALCULATE(AVERAGE(model_results[Macro_F1_Mean]), REMOVEFILTERS(model_results[Strategy]), model_results[Strategy] = "weighted_loss") - CALCULATE(AVERAGE(model_results[Macro_F1_Mean]), REMOVEFILTERS(model_results[Strategy]), model_results[Strategy] = "GraphSMOTE")
+		formatString: +0.000;-0.000;0.000
+		lineageTag: dfb3ffa0-d42b-4d42-ae02-b5026b733ce5
+
+	column Dataset
+		dataType: string
+		lineageTag: d38a4b56-7ae9-43e9-b5f3-1c0af425440c
+		summarizeBy: none
+		sourceColumn: Dataset
+
+	column Strategy
+		dataType: string
+		lineageTag: 9cd2cde1-3ddd-40a4-b18c-83778406f4c1
+		summarizeBy: none
+		sourceColumn: Strategy
+
+	column Model
+		dataType: string
+		lineageTag: 313c6d0c-ffc9-4c42-a48f-187f0b501a81
+		summarizeBy: none
+		sourceColumn: Model
+
+	column N_Seeds
+		dataType: int64
+		lineageTag: 4d8c35b1-99c6-4154-bcca-7429960eae52
+		summarizeBy: none
+		sourceColumn: N_Seeds
+
+	column Source_File
+		dataType: string
+		lineageTag: 14c57c0f-c805-47be-bc6f-495a1b747f52
+		summarizeBy: none
+		sourceColumn: Source_File
+
+	column Accuracy_Mean
+		dataType: double
+		lineageTag: da3d82b2-a02e-45d3-ad4d-aef1766a2455
+		summarizeBy: none
+		sourceColumn: Accuracy_Mean
+
+	column Accuracy_Std
+		dataType: double
+		lineageTag: 50524586-1f9d-4a0b-986e-030ff3638815
+		summarizeBy: none
+		sourceColumn: Accuracy_Std
+
+	column Macro_Precision_Mean
+		dataType: double
+		lineageTag: 8446a6a8-5d0d-4f2d-a642-176965ec2e31
+		summarizeBy: none
+		sourceColumn: Macro_Precision_Mean
+
+	column Macro_Precision_Std
+		dataType: double
+		lineageTag: ed546acb-1aec-4729-85f3-9de9b56b3eab
+		summarizeBy: none
+		sourceColumn: Macro_Precision_Std
+
+	column Macro_Recall_Mean
+		dataType: double
+		lineageTag: fbcb0dd2-c2ed-4352-b6e8-46d50f40a2fd
+		summarizeBy: none
+		sourceColumn: Macro_Recall_Mean
+
+	column Macro_Recall_Std
+		dataType: double
+		lineageTag: 2a0adb1c-e19d-4074-bf58-5d6ac611a626
+		summarizeBy: none
+		sourceColumn: Macro_Recall_Std
+
+	column Macro_F1_Mean
+		dataType: double
+		lineageTag: 5f934119-8c81-4f1c-aa13-8a72ee928eac
+		summarizeBy: none
+		sourceColumn: Macro_F1_Mean
+
+	column Macro_F1_Std
+		dataType: double
+		lineageTag: 3bd729a3-ee86-40f6-99e6-0e7ab0f2431e
+		summarizeBy: none
+		sourceColumn: Macro_F1_Std
+
+	partition model_results = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\HP\Desktop\gnn_powerbi_data_files\model_results.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Use First Row as Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Change Type" = Table.TransformColumnTypes(#"Use First Row as Headers",{{"Dataset", type text}, {"Strategy", type text}, {"Model", type text}, {"N_Seeds", Int64.Type}, {"Source_File", type text}, {"Accuracy_Mean", type number}, {"Accuracy_Std", type number}, {"Macro_Precision_Mean", type number}, {"Macro_Precision_Std", type number}, {"Macro_Recall_Mean", type number}, {"Macro_Recall_Std", type number}, {"Macro_F1_Mean", type number}, {"Macro_F1_Std", type number}}, "en-US")
+				in
+				    #"Change Type"
+
+	annotation PBI_ResultType = Table
+
